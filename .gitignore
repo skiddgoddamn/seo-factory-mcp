@@ -1,0 +1,6 @@
+node_modules/
+*.log
+.DS_Store
+
+# внутренние дизайн-доки — не публикуются (история со спекой: ветка local-archive)
+docs/

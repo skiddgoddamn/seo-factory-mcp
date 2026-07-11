@@ -1,0 +1,12 @@
+{
+  "name": "seo-factory",
+  "displayName": "SEO Factory MCP",
+  "version": "0.1.0",
+  "description": "SEO контент-фабрика и цикл роста для сайтов с article-API (zaytsv-совместимый контракт): публикация статей с валидацией (FAQ, обложка, перелинковка), поиск статей-сирот, контент-аудит, майнинг запросов «второй страницы».",
+  "author": { "name": "skiddgoddamn", "url": "https://github.com/skiddgoddamn" },
+  "homepage": "https://github.com/skiddgoddamn/seo-factory-mcp",
+  "repository": "https://github.com/skiddgoddamn/seo-factory-mcp",
+  "license": "MIT",
+  "keywords": ["mcp", "seo", "content", "blog", "articles", "internal-links", "claude-code"],
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,37 @@
+name: Publish to npm
+
+# Публикация по тегу vX.Y.Z. Требует секрет NPM_TOKEN
+# (npm → Access Tokens → Automation/Granular, права publish на пакет).
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # для npm provenance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: "https://registry.npmjs.org"
+      - name: Versions in sync (tag == package.json == plugin.json)
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          PKG=$(node -p "require('./package.json').version")
+          PLG=$(node -p "require('./.claude-plugin/plugin.json').version")
+          echo "tag=$TAG pkg=$PKG plugin=$PLG"
+          test "$TAG" = "$PKG" && test "$TAG" = "$PLG"
+      - name: Tests
+        run: |
+          npm run check
+          node --test test/lib.test.mjs
+          node scripts/smoke.mjs
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

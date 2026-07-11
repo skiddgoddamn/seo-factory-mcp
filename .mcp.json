@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "seo-factory": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/src/index.mjs"],
+      "env": {
+        "SEO_FACTORY_BASE_URL": "${SEO_FACTORY_BASE_URL:-}",
+        "SEO_FACTORY_TOKEN": "${SEO_FACTORY_TOKEN:-}"
+      }
+    }
+  }
+}

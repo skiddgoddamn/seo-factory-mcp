@@ -1,0 +1,19 @@
+{
+  "name": "seo-factory-mcp",
+  "version": "0.1.0",
+  "description": "MCP server + skills: SEO content factory and growth loop for any site implementing the zaytsv-style article API. Publish/update Markdown articles with validation, find orphan pages, suggest internal links, match search queries to articles. Zero dependencies.",
+  "type": "module",
+  "bin": { "seo-factory-mcp": "src/index.mjs" },
+  "main": "src/index.mjs",
+  "files": ["src", "skills", ".mcp.json", ".claude-plugin", "README.md", "LICENSE"],
+  "scripts": {
+    "start": "node src/index.mjs",
+    "check": "node --check src/index.mjs && node --check src/lib/config.mjs && node --check src/lib/api.mjs && node --check src/lib/scoring.mjs && node --check src/lib/faq.mjs && node --check src/lib/validate.mjs && node --check scripts/smoke.mjs",
+    "test": "node --test test/lib.test.mjs && node scripts/smoke.mjs"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["mcp", "seo", "content", "blog", "articles", "markdown", "internal-links", "orphan-pages", "faq", "yandex", "claude-code", "model-context-protocol"],
+  "repository": { "type": "git", "url": "git+https://github.com/skiddgoddamn/seo-factory-mcp.git" },
+  "homepage": "https://github.com/skiddgoddamn/seo-factory-mcp",
+  "license": "MIT"
+}

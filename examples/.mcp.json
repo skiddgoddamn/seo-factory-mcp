@@ -1,0 +1,13 @@
+{
+  "_comment": "Вариант B — любой MCP-клиент через npx (без установки плагина). ⚠️ npx-вариант подключает только MCP-тулы; скиллы-плейбуки (seo-content-factory, seo-growth-loop) доставляются только плагином: /plugin marketplace add skiddgoddamn/seo-factory-mcp → /plugin install seo-factory@seo-factory. Env-переменные опциональны (quickstart одного сайта); надёжнее настроить сайты тулом add_site.",
+  "mcpServers": {
+    "seo-factory": {
+      "command": "npx",
+      "args": ["-y", "seo-factory-mcp"],
+      "env": {
+        "SEO_FACTORY_BASE_URL": "https://your-site.ru",
+        "SEO_FACTORY_TOKEN": "${SEO_FACTORY_TOKEN:-}"
+      }
+    }
+  }
+}

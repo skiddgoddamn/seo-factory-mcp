@@ -1,0 +1,12 @@
+{
+  "name": "seo-factory",
+  "owner": { "name": "skiddgoddamn", "url": "https://github.com/skiddgoddamn" },
+  "description": "SEO-плагины для Claude Code.",
+  "plugins": [
+    {
+      "name": "seo-factory",
+      "source": "./",
+      "description": "SEO контент-фабрика + цикл роста: публикация статей с валидацией, сироты, аудит, майнинг запросов — для любого сайта с zaytsv-совместимым article-API."
+    }
+  ]
+}
