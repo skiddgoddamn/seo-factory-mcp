@@ -6,7 +6,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-export const tokensPage = (site) => `${site.baseUrl}/articles/api`;
+export const tokensPage = (site) => `${site.baseUrl}${site.tokensPath || "/articles/api"}`;
 
 export class ApiError extends Error {
   constructor(status, message) { super(message); this.status = status; }

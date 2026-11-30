@@ -28,6 +28,7 @@ export function normalizeSite(s) {
   return {
     baseUrl,
     articlePath,
+    tokensPath: s.tokensPath ? "/" + String(s.tokensPath).trim().replace(/^\/+|\/+$/g, "") : null,
     token: (s.token || "").trim(),
     yandexHost: s.yandexHost ? normalizeYandexHost(s.yandexHost) : null,
     metrikaCounter: s.metrikaCounter ?? null,
